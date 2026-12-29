@@ -19,8 +19,9 @@ $$(".dk").forEach((d) => {
 });
 
 $$(".nt").forEach((d) => {
-  const m = $(".muesca", d), abre = $(".muesca>button", d), mira = (si) => { d.classList.toggle("abierto", si); abre.setAttribute("aria-expanded", si); };
-  abre.addEventListener("click", () => mira(!d.classList.contains("abierto"))); d.addEventListener("keydown", (e) => { if (e.key === "Escape") { mira(false); abre.focus(); } });
+  const m = $(".muesca", d), abre = $(".cab", d), fuera = $("[data-abre]", d.parentElement), mira = (si) => { d.classList.toggle("abierto", si); abre.setAttribute("aria-expanded", si); fuera.textContent = si ? fuera.dataset.si : fuera.dataset.no; };
+  fuera.addEventListener("click", () => { tocada = true; mira(!d.classList.contains("abierto")); }); let tocada = false; const entra = new IntersectionObserver(([x]) => { if (!x.isIntersecting) return; entra.disconnect(); setTimeout(() => tocada || mira(true), quieto ? 0 : 900); }, { threshold: 0.35 }); entra.observe(d);
+  abre.addEventListener("click", () => { tocada = true; mira(!d.classList.contains("abierto")); }); d.addEventListener("keydown", (e) => { if (e.key === "Escape") { mira(false); abre.focus(); } });
   const T = $$(".lengua button", d); T.forEach((b, i) => { b.addEventListener("click", () => { T.forEach((x, k) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; $$(".panel>div", d)[k].classList.toggle("va", x === b); }); }); b.addEventListener("keydown", (e) => { const v = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (v) { const o = T[(i + v + T.length) % T.length]; o.click(); o.focus(); } }); });
   const L = JSON.parse($(".letra", d).dataset.l), P = $(".progreso i", d), B = $(".tocar", d); let t = 0, suena = !quieto, vista = false;
   const pon = () => { d.classList.toggle("parada", !suena); B.setAttribute("aria-pressed", !suena); B.innerHTML = suena ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'; }; pon();

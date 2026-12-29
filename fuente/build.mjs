@@ -4,7 +4,6 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { paisaje, ola } from "./paisaje.mjs";
 
 const aqui = dirname(fileURLToPath(import.meta.url)), raiz = dirname(aqui), k = process.argv.indexOf("--previa"), previa = k > 0 && process.argv[k + 1];
 const DOMINIO = "https://olaifg7.github.io", CORREO = process.env.CORREO || "";
@@ -18,7 +17,7 @@ function medida(f) {
   if (t === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; } throw new Error("medida desconocida: " + f);
 }
 
-const PRODUCTOS = [["docky", "Docky", "svg"], ["notchy", "Notchy", "svg"], ["economia", "EconomIA", "webp"], ["ownly", "Ownly", "webp"]];
+const PRODUCTOS = [["docky", "Docky", "svg"], ["notchy", "Notchy", "svg"], ["economia", "EconomIA", "svg"], ["ownly", "Ownly", "webp"]];
 const paginas = [];
 for (const f of ["portfolio", "hub", "docky", "notchy", "economia", "ownly", "error"]) paginas.push(...(await import(`./paginas/${f}.mjs`)).default);
 
@@ -31,7 +30,7 @@ for (const p of paginas) for (const lang of p.idiomas || ["es", "en"]) {
   const medio = (m) => { if (!existsSync(join(aqui, "medios", m))) throw new Error(`Falta fuente/medios/${m} (lo pide ${p.id})`); usados[sitio].add(m); return `${base}medios/${m}`; };
   const img = (m, alt, o = {}) => { const [w, h] = medida(join(aqui, "medios", m)); return `<img src="${medio(m)}" width="${w}" height="${h}" alt="${esc(alt)}" ${o.ya ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${o.c ? ` class="${o.c}"` : ""}>`; };
   const video = (m, alt) => { const [w, h] = medida(join(aqui, "medios", m + ".webp")); return `<div class="marco video"><video data-src="${medio(m + ".mp4")}" poster="${medio(m + ".webp")}" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${esc(alt)}"></video><button class="pausa" type="button" aria-pressed="false" aria-label="${T("Pausar vídeo", "Pause video")}" hidden><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button></div>`; };
-  const c = { T, lang, web, apps, pagina, medio, img, video, ola, esc, base, correo: CORREO, github: "https://github.com/OlaiFG7", linkedin: "https://www.linkedin.com/in/olai-fernandez-garcia-a12897222/" };
+  const c = { T, lang, web, apps, pagina, medio, img, video, esc, base, correo: CORREO, github: "https://github.com/OlaiFG7", linkedin: "https://www.linkedin.com/in/olai-fernandez-garcia-a12897222/" };
   const r = p.pinta(c), otro = lang === "es" ? "en" : "es", canon = (l) => `${DOMINIO}${sitio === "apps" ? "/apps" : ""}/${p.ruta[l]}`, icono = (f) => `${base}kit/iconos/${f}`;
   const suyo = PRODUCTOS.find(([i]) => i === p.producto), marca = icono(suyo ? `${suyo[0]}.${suyo[2]}` : "olai.svg");
   const alterna = p.absoluta ? "" : bonita((relative("/" + ruta, "/" + p.ruta[otro]) || ".") + "/");
@@ -59,10 +58,10 @@ ${social}
 <a class="salta" href="#contenido">${T("Saltar al contenido", "Skip to content")}</a>
 <nav class="isla" aria-label="${T("Navegación principal", "Main navigation")}"><button type="button" aria-expanded="false" aria-controls="hoja"><img src="${marca}" alt="" width="36" height="36"><span>${r.nombre}<span class="donde">${r.donde}</span></span><span class="rayas" aria-hidden="true"></span><span class="oculto">${T("Menú", "Menu")}</span></button><div class="hoja" id="hoja"><div><ul>${r.secciones.map(([id, n]) => `<li><a href="#${id}">${n}</a></li>`).join("")}</ul><div class="pie">${alterna ? `<a href="${alterna}" hreflang="${otro}" lang="${otro}">${T("English", "Español")}</a>` : ""}<button type="button" data-tema-boton data-claro="${T("Hacer de día", "Make it day")}" data-oscuro="${T("Hacer de noche", "Make it night")}">${T("Cambiar luz", "Change light")}</button></div></div></div></nav>
 <main id="contenido">
-<header class="portada">${paisaje()}<h1>${r.h1}</h1>${r.portada}</header>
+<header class="portada"><h1>${r.h1}</h1>${r.portada}</header>
 ${r.cuerpo}
 </main>
-<footer class="pie-web">${ola(1)}<div class="caja"><div><strong>Olai Fernández García</strong><p>${T("Todo lo que ves aquí lo diseño y lo programo por mi cuenta. Sin cookies ni rastreadores.", "I design and build everything you see here on my own. No cookies, no trackers.")}</p></div>${col(T("Productos", "Products"), PRODUCTOS.map(([i, n]) => [pagina(i), n]))}${col("Olai", [[web(T("", "en/")), "Portfolio"], [apps(T("", "en/")), T("Apps y precios", "Apps and pricing")], [web(`cv/olai-fernandez-garcia-cv-${lang}.pdf`), "CV (PDF)"]])}${col(T("Contacto", "Contact"), [...(CORREO ? [["mailto:" + CORREO, "Email"]] : []), [c.linkedin, "LinkedIn"], [c.github, "GitHub"]])}</div></footer>
+<footer class="pie-web"><div class="caja"><div><strong>Olai Fernández García</strong><p>${T("Diseñado y programado por mí. Sin cookies ni rastreadores.", "Designed and built by me. No cookies, no trackers.")}</p></div>${col(T("Productos", "Products"), PRODUCTOS.map(([i, n]) => [pagina(i), n]))}${col("Olai", [[web(T("", "en/")), "Portfolio"], [apps(T("", "en/")), T("Apps y precios", "Apps and pricing")], [web(`cv/olai-fernandez-garcia-cv-${lang}.pdf`), "CV (PDF)"]])}${col(T("Contacto", "Contact"), [...(CORREO ? [["mailto:" + CORREO, "Email"]] : []), [c.linkedin, "LinkedIn"], [c.github, "GitHub"]])}</div></footer>
 ${dock}
 </body>
 </html>

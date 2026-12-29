@@ -67,6 +67,3 @@ $$("[data-copia]").forEach((b) => b.addEventListener("click", async () => { cons
 // Huella SHA-256 calculada en el navegador: el archivo no sale del equipo
 $$("[data-huella]").forEach((i) => i.addEventListener("change", async () => { const f = i.files[0], o = $(i.dataset.huella); if (!f) return; o.textContent = "…"; const h = new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer())); o.textContent = `${f.name}: ${[...h].map((x) => x.toString(16).padStart(2, "0")).join("")}`; }));
 
-// Cristal: mejora opcional cuando la página ya está pintada
-const portada = $(".portada");
-if (portada && !quieto.matches) { const va = () => import("./escena.js").then((m) => m.monta(portada, oscuro)).catch(() => {}); document.readyState === "complete" ? setTimeout(va, 60) : addEventListener("load", () => setTimeout(va, 60)); }

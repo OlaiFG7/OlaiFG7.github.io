@@ -14,7 +14,8 @@ No edites los `index.html`: se sobrescriben al generar.
 - **Textos**: `paginas/<página>.mjs`. Cada frase va como `T("español", "inglés")`.
 - **Precios y condiciones**: `paginas/comun.mjs`, en `precio` y `condiciones`.
 - **Demos dibujadas**: `paginas/demos.mjs`, `kit/demos.css` y `kit/demos.js`.
-- **Colores**: las clases `.m-…` al principio de `kit/base.css`. Cada color lleva su versión de día y de noche.
+- **Logos**: `kit/iconos/*.svg`; en `logos/` están las copias a 1024 px (`*.png`), la versión con margen para macOS (`*-mac.png`) y el `*.icns`.
+- **Colores**: las clases `.m-…` al principio de `kit/base.css`: un acento (día y noche) y el tono del panel. El resto son neutros comunes.
 - **Imágenes**: `medios/`. Si falta una, el generador se para y dice cuál.
 - **Un producto nuevo**: su fichero en `paginas/`, su paleta, su icono en `kit/iconos/` y una línea en `PRODUCTOS` y otra en la lista de páginas de `build.mjs`.
 
