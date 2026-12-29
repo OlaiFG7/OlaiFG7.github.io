@@ -1,0 +1,6 @@
+// Mismas fórmulas que kit/escena.js: cuando entra el lienzo WebGL, nada se mueve de sitio.
+const alto = (x, b, a, f, p) => b + a * Math.sin(x * f + p) + a * 0.4 * Math.sin(x * f * 2.3 + p * 1.7);
+const loma = (...q) => { let d = "M-900 900"; for (let i = -900; i <= 2500; i += 20) d += `L${i} ${(900 - 900 * alto((i - 800) / 900, ...q)).toFixed(1)}`; return d + "L2500 900Z"; };
+export const paisaje = () => `<svg class="paisaje" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g>${[[0.62, "aro3"], [0.5, "aro2"], [0.385, "aro1"], [0.28, "sol"]].map(([r, c]) => `<circle cx="800" cy="360" r="${900 * r}" style="fill:var(--${c})"/>`).join("")}</g><path style="fill:var(--l1)" d="${loma(0.3, 0.045, 2.1, 0.6)}"/><path style="fill:var(--l2)" d="${loma(0.21, 0.05, 1.7, 2.4)}"/><path style="fill:var(--l3)" d="${loma(0.12, 0.035, 2.6, 4.1)}"/></svg>`;
+const OLAS = ["M-200 0H1700V60C1450 150 1220 10 940 62S420 150 180 74-80 40-200 70Z", "M-200 0H1700V84C1500 20 1280 40 1040 96S560 150 330 70 0 60-200 110Z", "M-200 0H1700V40C1380 40 1250 146 960 112S600 10 330 58 20 130-200 90Z"];
+export const ola = (n = 0, color) => `<svg class="ola" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"${color ? ` style="--ola:${color}"` : ""}><path d="${OLAS[n % 3]}"/></svg>`;
